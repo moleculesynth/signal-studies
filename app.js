@@ -125,8 +125,7 @@ let current = -1,
   video,
   camTimer,
   camToken = 0;
-const info = $("#info"),
-  win = $("#instrument");
+const win = $("#instrument");
 const num = (i) => "0" + (i + 1);
 const fmt = (v) =>
   Number(v.toFixed(3)).toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -362,9 +361,6 @@ function renderAll() {
   cards.forEach((_, i) => refresh(i));
 }
 window.addEventListener("resize", renderAll);
-$("#about").onclick = () => info.showModal();
-$(".close", info).innerHTML = icon.close;
-$(".close", info).onclick = () => info.close();
 function openStudy(i, replace = false) {
   if (current >= 0 && current !== i) {
     states[current].hover = null;
@@ -455,18 +451,17 @@ function closeStudy() {
   refresh(i);
 }
 win.addEventListener("close", closeStudy);
-for (const dialog of [win, info])
-  dialog.addEventListener("click", (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (
-      e.clientX < r.left ||
-      e.clientY < r.top ||
-      e.clientX > r.right ||
-      e.clientY > r.bottom
-    )
-      dialog.close();
-  });
+win.addEventListener("click", (e) => {
+  if (e.target !== win) return;
+  const r = win.getBoundingClientRect();
+  if (
+    e.clientX < r.left ||
+    e.clientY < r.top ||
+    e.clientX > r.right ||
+    e.clientY > r.bottom
+  )
+    win.close();
+});
 function route() {
   const i = projects.findIndex((p) => p[1] === location.hash.slice(1));
   if (i !== -1) openStudy(i, true);

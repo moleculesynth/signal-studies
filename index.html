@@ -10,8 +10,8 @@
       content="Six playable experiments in rhythm, harmony, and auditory perception by Travis Feldman."
     />
     <link rel="icon" href="signal.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script type="module" src="app.js?v=2"></script>
   </head>
   <body>
     <main>
@@ -22,14 +22,9 @@
         </div>
         <nav>
           <a href="https://travisfeldman.org" target="_blank" rel="noopener"
-            >Travis Feldman
-            <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" /></svg></a
-          ><button id="about">
-            <svg viewBox="0 0 20 20">
-              <circle cx="10" cy="10" r="8" />
-              <path d="M10 9v6M10 5.5v1.8" /></svg
-            >About
-          </button>
+            >Return
+            <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" /></svg
+          ></a>
         </nav>
       </header>
       <div class="intro">
@@ -38,8 +33,7 @@
       </div>
       <div id="gallery"></div>
       <footer>
-        <span>© Travis Feldman</span
-        ><a
+        <a
           href="https://github.com/moleculesynth/signal-studies"
           target="_blank"
           rel="noopener"
@@ -47,37 +41,6 @@
         >
       </footer>
     </main>
-    <dialog id="info">
-      <div class="windowtitle">
-        <h2>About Signal Studies</h2>
-        <button class="close" aria-label="Close"></button>
-      </div>
-      <div class="copy">
-        <p>
-          At one beat per second, a repeating pulse sets a tempo. Double its
-          speed seven times and the same interval gives you a pitch of 128 Hz.
-          Where does one way of listening give way to the other?
-        </p>
-        <p>
-          These six instruments grew out of Travis Feldman’s p5.js sketches.
-          Each pairs a sound with a drawing of the relationships behind it.
-        </p>
-        <h3>Playing the instruments</h3>
-        <p>
-          Press play to listen. Drag a dial up or down to tune it, or use the
-          arrow keys. Select a display to open its controls. Only one study
-          plays at a time.
-        </p>
-        <p>
-          In a study, press Space to play or pause and Esc to return to the
-          gallery. Start with the volume low. All synthesis and optional camera
-          processing happen in your browser.
-        </p>
-        <a href="https://travisfeldman.org" target="_blank" rel="noopener"
-          >More projects by Travis Feldman ↗</a
-        >
-      </div>
-    </dialog>
     <dialog id="instrument"></dialog>
     <div id="notice" role="status"></div>
   </body>
